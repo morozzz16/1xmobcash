@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { COUNTRIES } from '@/lib/dictionaries';
+import Image from 'next/image';
 
 // 1. Внутренний компонент с формой
 function HeroFormContent({ t }: { t: any }) {
@@ -266,7 +267,13 @@ function HeroFormContent({ t }: { t: any }) {
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-1 bg-blue-500 shadow-[0_0_20px_rgba(37,99,235,1)]"></div>
 
                 <div className="flex items-center gap-4 relative z-10 mb-4">
-                  <img src="/images/mymanager/pwa-192x192.png" alt="MyManager" className="w-14 h-14 rounded-xl shadow-[0_5px_15px_rgba(0,0,0,0.5)] border border-white/10 group-hover:scale-105 transition-transform" />
+                  <Image 
+                    src="/images/mymanager/pwa-192x192.png" 
+                    alt="MyManager" 
+                    width={56} 
+                    height={56} 
+                    className="w-14 h-14 rounded-xl shadow-[0_5px_15px_rgba(0,0,0,0.5)] border border-white/10 group-hover:scale-105 transition-transform" 
+                  />
                   <div className="text-left">
                     <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 text-[9px] font-black uppercase tracking-widest mb-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>

@@ -104,7 +104,7 @@ export default async function RootLayout({
   return (
     <html lang={lang} dir={dir} className="scroll-smooth">
       <head>
-        <link rel="preconnect" href="https://ipwho.is" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://ipwho.is" />
         <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
       </head>
       <body className={`${inter.className} antialiased bg-[#070b14] text-slate-200`}>
