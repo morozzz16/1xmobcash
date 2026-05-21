@@ -3,6 +3,9 @@ import AosInit from "@/components/AosInit";
 import { Inter } from "next/font/google";
 // import TelegramWidget from "@/components/TelegramWidget";
 import "../globals.css";
+
+// Импортируем оба инструмента для аналитики
+import { GoogleAnalytics } from '@next/third-parties/google';
 import Script from 'next/script';
 
 const inter = Inter({ 
@@ -101,35 +104,50 @@ export default async function RootLayout({
   return (
     <html lang={lang} dir={dir} className="scroll-smooth">
       <head>
-        {/* Предварительное подключение к API для ускорения загрузки */}
         <link rel="preconnect" href="https://ipwho.is" crossOrigin="anonymous" />
         <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
       </head>
       <body className={`${inter.className} antialiased bg-[#070b14] text-slate-200`}>
         
-        {/* === GOOGLE ANALYTICS (Экстремально ленивая загрузка для PageSpeed) === */}
-        <Script 
-          src="https://www.googletagmanager.com/gtag/js?id=G-P03ZKE622P" 
-          strategy="lazyOnload" 
-        />
-        <Script id="google-analytics" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'G-P03ZKE622P');
-          `}
-        </Script>
-        {/* =================================================================== */}
-        
         {children}
 
-        {/* Наш плавающий виджет Telegram */}
- {/*       <TelegramWidget /> */}
+        {/* <TelegramWidget /> */}
 
         <AosInit />
+
+        {/* --- META PIXEL --- */}
+        <Script
+          id="fb-pixel"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              !function(f,b,e,v,n,t,s)
+              {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+              n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+              if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+              n.queue=[];t=b.createElement(e);t.async=!0;
+              t.src=v;s=b.getElementsByTagName(e)[0];
+              s.parentNode.insertBefore(t,s)}(window, document,'script',
+              'https://connect.facebook.net/en_US/fbevents.js');
+              fbq('init', '3758138121162246');
+              fbq('track', 'PageView');
+            `,
+          }}
+        />
+        <noscript>
+          <img 
+            height="1" 
+            width="1" 
+            style={{ display: 'none' }}
+            src="https://www.facebook.com/tr?id=3758138121162246&ev=PageView&noscript=1"
+            alt=""
+          />
+        </noscript>
+        
       </body>
+      
+      {/* --- GOOGLE ANALYTICS --- */}
+      <GoogleAnalytics gaId="G-P03ZKE622P" />
     </html>
   );
 }
