@@ -130,6 +130,7 @@ function HeroFormContent({ t }: { t: any }) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 w-full max-w-xl">
               <button 
                 onClick={() => handleRoleSelect('agent')}
+                aria-label={`Select role: ${t.form.agent}`}
                 className={`group relative p-6 rounded-2xl border transition-all duration-300 text-left overflow-hidden ${
                   role === 'agent' 
                   ? 'bg-blue-600/20 border-blue-500/50 shadow-[0_0_30px_rgba(37,99,235,0.2)]' 
@@ -147,6 +148,7 @@ function HeroFormContent({ t }: { t: any }) {
 
               <button 
                 onClick={() => handleRoleSelect('partner')}
+                aria-label={`Select role: ${t.form.partner}`}
                 className={`group relative p-6 rounded-2xl border transition-all duration-300 text-left overflow-hidden ${
                   role === 'partner' 
                   ? 'bg-purple-600/20 border-purple-500/50 shadow-[0_0_30px_rgba(147,51,234,0.2)]' 
@@ -214,9 +216,9 @@ function HeroFormContent({ t }: { t: any }) {
 
                 <div className="flex-grow w-full flex flex-col justify-end gap-1.5 sm:gap-2 relative z-10 pb-0.5">
                   <div className="flex gap-2 mb-0.5 px-1 justify-center sm:justify-start">
-                     <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#1e293b] border border-blue-500/20 flex items-center justify-center text-xs sm:text-sm shadow-inner">⚽️</div>
-                     <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#1e293b] border border-blue-500/20 flex items-center justify-center text-xs sm:text-sm shadow-inner">🎾</div>
-                     <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#1e293b] border border-blue-500/20 flex items-center justify-center text-xs sm:text-sm shadow-inner">🎰</div>
+                     <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#1e293b] border border-blue-500/20 flex items-center justify-center text-xs sm:text-sm shadow-inner" aria-hidden="true">⚽️</div>
+                     <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#1e293b] border border-blue-500/20 flex items-center justify-center text-xs sm:text-sm shadow-inner" aria-hidden="true">🎾</div>
+                     <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#1e293b] border border-blue-500/20 flex items-center justify-center text-xs sm:text-sm shadow-inner" aria-hidden="true">🎰</div>
                   </div>
                   
                   <div className="h-14 sm:h-16 w-full bg-gradient-to-t from-blue-900/30 to-transparent rounded-xl border-t border-blue-500/20 flex items-end p-1.5 relative overflow-hidden">
@@ -279,7 +281,8 @@ function HeroFormContent({ t }: { t: any }) {
                       <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
                       {t.form?.recommended || "Recommended"}
                     </div>
-                    <h3 className="text-lg font-black text-white leading-tight">MyManager App</h3>
+                    {/* ИСПРАВЛЕНИЕ ЗАГОЛОВКА: h3 заменен на h2 для соблюдения иерархии */}
+                    <h2 className="text-lg font-black text-white leading-tight">MyManager App</h2>
                   </div>
                 </div>
 
@@ -309,6 +312,7 @@ function HeroFormContent({ t }: { t: any }) {
                 <button 
                   type="button" 
                   onClick={() => setRole('agent')} 
+                  aria-label={`Select manual form role: ${t.form.agent}`}
                   className={`flex-1 flex items-center justify-center gap-2 py-2.5 text-xs font-black rounded-xl transition-all duration-300 ${role === 'agent' ? 'bg-[#1e293b] text-white shadow-md border border-white/10' : 'text-slate-500 hover:text-slate-300'}`}
                 >
                   {t.form.agent}
@@ -316,6 +320,7 @@ function HeroFormContent({ t }: { t: any }) {
                 <button 
                   type="button" 
                   onClick={() => setRole('partner')} 
+                  aria-label={`Select manual form role: ${t.form.partner}`}
                   className={`flex-1 flex items-center justify-center gap-2 py-2.5 text-xs font-black rounded-xl transition-all duration-300 ${role === 'partner' ? 'bg-[#1e293b] text-white shadow-md border border-white/10' : 'text-slate-500 hover:text-slate-300'}`}
                 >
                   {t.form.partner}
@@ -323,22 +328,32 @@ function HeroFormContent({ t }: { t: any }) {
               </div>
               
               <form onSubmit={handleSubmit} className="px-2 pb-4 space-y-3">
-                <input name="name" type="text" placeholder={t.form.name} required className="w-full p-3.5 bg-[#1e293b]/30 border border-white/5 rounded-xl outline-none text-white text-sm placeholder-slate-500 focus:border-slate-400 transition-all" />
-                <input name="email" type="email" placeholder={t.form.email} required className="w-full p-3.5 bg-[#1e293b]/30 border border-white/5 rounded-xl outline-none text-white text-sm placeholder-slate-500 focus:border-slate-400 transition-all" />
+                {/* ИСПРАВЛЕНИЕ INPUT: добавлены aria-label для всех полей */}
+                <input name="name" type="text" placeholder={t.form.name} aria-label={t.form.name || "Full Name"} required className="w-full p-3.5 bg-[#1e293b]/30 border border-white/5 rounded-xl outline-none text-white text-sm placeholder-slate-500 focus:border-slate-400 transition-all" />
+                <input name="email" type="email" placeholder={t.form.email} aria-label={t.form.email || "Email address"} required className="w-full p-3.5 bg-[#1e293b]/30 border border-white/5 rounded-xl outline-none text-white text-sm placeholder-slate-500 focus:border-slate-400 transition-all" />
                 
                 <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-slate-500 uppercase px-1 tracking-wider">{t.form.country}</label>
+                  <label className="text-[10px] font-bold text-slate-500 uppercase px-1 tracking-wider" id="country-label">{t.form.country}</label>
                   <div className="relative" ref={dropdownRef}>
-                    <button type="button" onClick={() => setIsDropdownOpen(!isDropdownOpen)} className="w-full p-3.5 bg-[#1e293b]/30 border border-white/5 rounded-xl flex items-center justify-between hover:bg-[#1e293b]/50 transition-all text-sm">
+                    {/* ИСПРАВЛЕНИЕ BUTTON: добавлен aria-label и атрибуты доступности */}
+                    <button 
+                      type="button" 
+                      onClick={() => setIsDropdownOpen(!isDropdownOpen)} 
+                      aria-label="Select Country"
+                      aria-expanded={isDropdownOpen}
+                      aria-haspopup="listbox"
+                      aria-labelledby="country-label"
+                      className="w-full p-3.5 bg-[#1e293b]/30 border border-white/5 rounded-xl flex items-center justify-between hover:bg-[#1e293b]/50 transition-all text-sm"
+                    >
                       <div className="flex items-center gap-3">
-                        <img src={selectedCountry.flag} alt="" className="w-5 h-3.5 object-cover rounded-[2px] opacity-80" />
+                        <img src={selectedCountry.flag} alt="" aria-hidden="true" className="w-5 h-3.5 object-cover rounded-[2px] opacity-80" />
                         <span className="font-semibold text-slate-300">{selectedCountry.name}</span>
                       </div>
-                      <span className="text-slate-500 text-xs">▼</span>
+                      <span className="text-slate-500 text-xs" aria-hidden="true">▼</span>
                     </button>
                     
                     {isDropdownOpen && (
-                      <div className="absolute z-20 top-full mt-1 left-0 w-full bg-[#0f172a] border border-white/10 rounded-xl shadow-2xl max-h-56 overflow-y-auto p-1.5 scrollbar-thin scrollbar-thumb-white/10">
+                      <div role="listbox" className="absolute z-20 top-full mt-1 left-0 w-full bg-[#0f172a] border border-white/10 rounded-xl shadow-2xl max-h-56 overflow-y-auto p-1.5 scrollbar-thin scrollbar-thumb-white/10">
                         {regions.map(region => (
                           <div key={region} className="mb-2 last:mb-0 relative">
                             <div className="-mx-1.5 px-3 py-2 text-[9px] font-black text-slate-400 uppercase tracking-widest sticky -top-1.5 bg-[#0f172a] shadow-sm z-10 mb-1 border-b border-white/5">
@@ -347,10 +362,12 @@ function HeroFormContent({ t }: { t: any }) {
                             {COUNTRIES.filter(c => c.region === region).map((c) => (
                               <div 
                                 key={c.iso} 
+                                role="option"
+                                aria-selected={selectedCountry.iso === c.iso}
                                 onClick={() => { setSelectedCountry(c); setIsDropdownOpen(false); }} 
                                 className="flex items-center gap-3 p-2.5 hover:bg-white/5 rounded-lg cursor-pointer transition-colors"
                               >
-                                <img src={c.flag} alt="" className="w-5 h-3.5 object-cover rounded-[2px] opacity-80" />
+                                <img src={c.flag} alt="" aria-hidden="true" className="w-5 h-3.5 object-cover rounded-[2px] opacity-80" />
                                 <span className="text-xs font-medium text-slate-300">{c.name}</span>
                                 {c.code && <span className="text-[10px] font-bold text-slate-600 ml-auto">{c.code}</span>}
                               </div>
@@ -368,31 +385,33 @@ function HeroFormContent({ t }: { t: any }) {
                       {selectedCountry.code}
                     </div>
                   )}
-                  <input name="phone" type="tel" placeholder={t.form.phone} required className="flex-1 p-3.5 bg-[#1e293b]/30 border border-white/5 rounded-xl outline-none text-white text-sm placeholder-slate-500 focus:border-slate-400 transition-all" />
+                  {/* ИСПРАВЛЕНИЕ INPUT: добавлен aria-label */}
+                  <input name="phone" type="tel" placeholder={t.form.phone} aria-label={t.form.phone || "Phone number"} required className="flex-1 p-3.5 bg-[#1e293b]/30 border border-white/5 rounded-xl outline-none text-white text-sm placeholder-slate-500 focus:border-slate-400 transition-all" />
                 </div>
 
                 <div className="space-y-2 pt-1">
                   <div className="relative flex items-center bg-[#1e293b]/30 border border-white/5 rounded-xl overflow-hidden focus-within:border-blue-500/50 transition-all">
                     <div className="bg-[#2AABEE]/10 text-[#2AABEE] px-3 py-3 flex items-center justify-center gap-2 border-r border-white/5 font-semibold text-xs w-[120px] shrink-0">
-                      <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.188-2.85 5.18-4.68c.223-.198-.054-.31-.346-.11l-6.4 4.02-2.76-.89c-.6-.188-.61-.593.125-.89l10.816-4.17c.5-.188.945.105.808.89z"/></svg>
+                      <svg className="w-3.5 h-3.5" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.188-2.85 5.18-4.68c.223-.198-.054-.31-.346-.11l-6.4 4.02-2.76-.89c-.6-.188-.61-.593.125-.89l10.816-4.17c.5-.188.945.105.808.89z"/></svg>
                       Telegram
                     </div>
-                    <div className="text-slate-500 pl-3 font-bold text-sm">@</div>
-                    <input name="telegram" type="text" placeholder="username" className="w-full py-3 pr-3 text-sm bg-transparent outline-none text-white placeholder-slate-600" />
+                    <div className="text-slate-500 pl-3 font-bold text-sm" aria-hidden="true">@</div>
+                    {/* ИСПРАВЛЕНИЕ INPUT: добавлен aria-label */}
+                    <input name="telegram" type="text" placeholder="username" aria-label="Telegram username" className="w-full py-3 pr-3 text-sm bg-transparent outline-none text-white placeholder-slate-600" />
                   </div>
 
                   <div className="relative flex items-center bg-[#1e293b]/30 border border-white/5 rounded-xl overflow-hidden focus-within:border-emerald-500/50 transition-all">
                     <div className="bg-[#25D366]/10 text-[#25D366] px-3 py-3 flex items-center justify-center gap-2 border-r border-white/5 font-semibold text-xs w-[120px] shrink-0">
-                      <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                      <svg className="w-3.5 h-3.5" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                       WhatsApp
                     </div>
-                    <div className="text-slate-500 pl-3 font-bold text-sm">+</div>
-                    <input name="whatsapp" type="text" placeholder="1234567890" className="w-full py-3 pr-3 text-sm bg-transparent outline-none text-white placeholder-slate-600" />
+                    <div className="text-slate-500 pl-3 font-bold text-sm" aria-hidden="true">+</div>
+                    {/* ИСПРАВЛЕНИЕ INPUT: добавлен aria-label */}
+                    <input name="whatsapp" type="text" placeholder="1234567890" aria-label="WhatsApp number" className="w-full py-3 pr-3 text-sm bg-transparent outline-none text-white placeholder-slate-600" />
                   </div>
                 </div>
 
-                {/* ВИЗУАЛЬНО ДЕГРАДИРОВАННАЯ КНОПКА (Demoted Button) */}
-                <button disabled={isSubmitting} className="w-full bg-[#1e293b] hover:bg-[#334155] border border-white/5 text-slate-300 hover:text-white font-black py-4 rounded-xl transition-all uppercase tracking-widest text-[11px] mt-2 disabled:opacity-70 flex items-center justify-center gap-2">
+                <button disabled={isSubmitting} aria-label={isSubmitting ? "Processing" : "Submit Request"} className="w-full bg-[#1e293b] hover:bg-[#334155] border border-white/5 text-slate-300 hover:text-white font-black py-4 rounded-xl transition-all uppercase tracking-widest text-[11px] mt-2 disabled:opacity-70 flex items-center justify-center gap-2">
                   {isSubmitting ? t.form.processing : (t.form?.submitManual || "Submit Manual Request")}
                 </button>
               </form>
@@ -403,7 +422,7 @@ function HeroFormContent({ t }: { t: any }) {
       </div>
 
       {notification && (
-        <div className="fixed bottom-6 right-6 z-[100] animate-fade-in-up">
+        <div className="fixed bottom-6 right-6 z-[100] animate-fade-in-up" role="alert" aria-live="assertive">
           <div className={`px-6 py-4 rounded-2xl shadow-2xl border backdrop-blur-xl flex items-center gap-4 ${
             notification.type === 'success' ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-100' : 'bg-red-500/10 border-red-500/30 text-red-100'
           }`}>
