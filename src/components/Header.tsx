@@ -32,13 +32,17 @@ export default function Header({ langKey, t }: { langKey: string, t: any }) {
     <header className={`sticky top-0 z-[80] h-16 flex items-center transition-colors duration-300 ${isMobileMenuOpen ? 'bg-[#070b14]' : 'bg-[#070b14]/90 backdrop-blur-md border-b border-white/10'}`}>
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center w-full">
         
-        {/* Логотип */}
+      {/* Логотип */}
         <Link 
           href={`/${langKey}`}
-          className="text-white font-black text-2xl tracking-tighter cursor-pointer relative z-[100]" 
+          className="cursor-pointer relative z-[100] flex items-center" 
           onClick={() => setIsMobileMenuOpen(false)}
+          aria-label="1xMobCash Home"
         >
-          1X<span className="text-blue-500">MOBCASH</span>
+          <svg style={{ height: "30px", width: "auto" }} viewBox="0 0 130 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M71.5024 14.2516V14.1774C73.3461 12.9548 74.4431 11.0677 74.9378 8.99355C76.1024 4.07097 73.26 0 66.2785 0L51.1632 0.0225805L45.5 24.0806L48.7849 30H59.5398C66.592 30 72.0432 26.5484 73.4536 20.5516C74.1634 17.4806 73.3461 15.3258 71.5024 14.2516ZM65.6793 20.3581C65.3966 21.6161 64.5854 22.9032 61.236 22.9032H54.3713L55.5697 17.7419H62.3975C65.75 17.7419 65.9958 19.0645 65.6793 20.3581ZM67.0898 9.15484C66.8439 10.1161 66.1372 11.2871 63.2456 11.2871H57.0877L58.1109 7.09355H64.2689C67.1942 7.09677 67.3356 8.08387 67.0898 9.15484ZM80.0602 0H102.289L100.716 7.09677H87.1677L86.1106 11.2903H99.7878L98.2146 18.3871H84.4513L83.4281 22.9032H99.8339L98.1777 30H73.0019L80.0602 0ZM130 0L128.307 7.09677H119.503L114.098 30H105.46L110.856 7.09677H102.633L104.207 0H130Z" fill="#14A0FF"></path>
+            <path d="M47.2863 29.9968H40.0934C33.9801 29.9968 32.4925 28.3455 31.5201 26.9974L28.5294 21.647L19.6249 30H7.77574H0.322073L4.08571 14.0294L4.95991 11.6106L2.65633 13.9681L0.101223 16.6965L0 8.70799L9.01802 0.00671353H16.0423L9.37996 28.4326L16.0913 21.8792L33.3881 5.14105L33.4065 5.1733L38.5474 0.00993807H51.0714L37.6272 12.6426L40.4032 17.5737L40.4124 17.5673L47.2863 29.9968ZM32.4649 3.50593L32.425 3.43498C30.4036 0.351797 27.281 0.00671368 25.6799 0.0131638C25.1952 -0.00296158 24.8885 0.000263214 24.8885 0.000263214H16.4226L23.3241 12.3459L32.4649 3.50593Z" fill="white"></path>
+          </svg>
         </Link>
         
         {/* Десктопная навигация */}
