@@ -4,7 +4,7 @@ import { Inter } from "next/font/google";
 // import TelegramWidget from "@/components/TelegramWidget";
 import "../globals.css";
 
-// Импортируем оба инструмента для аналитики
+// Импортируем инструменты для аналитики и скриптов
 import { GoogleAnalytics } from '@next/third-parties/google';
 import Script from 'next/script';
 
@@ -143,6 +143,25 @@ export default async function RootLayout({
             alt=""
           />
         </noscript>
+
+        {/* --- TAWK.TO LIVE CHAT --- */}
+        <Script
+          id="tawk-to"
+          strategy="lazyOnload"
+          dangerouslySetInnerHTML={{
+            __html: `
+              var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+              (function(){
+              var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+              s1.async=true;
+              s1.src='https://embed.tawk.to/69ca329136b7e41c2bf1d3de/1jkutb2ih';
+              s1.charset='UTF-8';
+              s1.setAttribute('crossorigin','*');
+              s0.parentNode.insertBefore(s1,s0);
+              })();
+            `,
+          }}
+        />
         
       </body>
       
