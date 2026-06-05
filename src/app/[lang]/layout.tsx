@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import AosInit from "@/components/AosInit";
 import { Inter } from "next/font/google";
-// import TelegramWidget from "@/components/TelegramWidget";
 import "../globals.css";
 
-// Импортируем инструменты для аналитики и скриптов
-import { GoogleAnalytics } from '@next/third-parties/google';
 import Script from 'next/script';
 
 const inter = Inter({ 
@@ -62,9 +59,16 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return {
     title: currentTitle,
     description: currentDesc,
+    // Явно прописываем preconnect на уровне конфигурации метаданных Next.js
+    metadataBase: new URL(baseUrl),
     alternates: {
       canonical: `${baseUrl}/${lang}`,
       languages: languages,
+    },
+    // Управление фавиконками через Metadata API (Next.js добавит хэширование для кэша)
+    icons: {
+      icon: '/icon.png',
+      apple: '/apple-icon.png',
     },
     openGraph: {
       title: currentTitle,
@@ -103,16 +107,24 @@ export default async function RootLayout({
 
   return (
     <html lang={lang} dir={dir} className="scroll-smooth">
-      <head>
-        <link rel="preconnect" href="https://ipwho.is" />
-        <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-      </head>
-      <body className={`${inter.className} antialiased bg-[#070b14] text-slate-200`}>
+<body className={`${inter.className} antialiased bg-[#070b14] text-slate-200`}>
+        
+        {/* === GOOGLE ANALYTICS (Оптимальная стратегия для affiliate-трафика) === */}
+        <Script 
+          src="https://www.googletagmanager.com/gtag/js?id=G-P03ZKE622P" 
+          strategy="afterInteractive" 
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-P03ZKE622P', { page_path: window.location.pathname });
+          `}
+        </Script>
+        {/* =================================================================== */}
         
         {children}
-
-        {/* <TelegramWidget /> */}
-
         <AosInit />
 
         {/* --- META PIXEL --- */}

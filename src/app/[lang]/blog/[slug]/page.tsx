@@ -5,18 +5,44 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
 
+// Поддерживаемые языки сайта
+const locales = ['en', 'fr', 'es', 'ar', 'hi'];
+
+// ОПТИМИЗИРОВАНО: Генерация статических путей для всех языков и всех статей на этапе сборки (SSG)
+export async function generateStaticParams() {
+  const paths: { lang: string; slug: string }[] = [];
+  
+  locales.forEach((lang) => {
+    const articles = dictionaries[lang as keyof typeof dictionaries]?.articles || {};
+    Object.keys(articles).forEach((slug) => {
+      paths.push({ lang, slug });
+    });
+  });
+  
+  return paths;
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string, slug: string }> }): Promise<Metadata> {
   const { lang, slug } = await params;
   const langKey = (lang as keyof typeof dictionaries) || 'en';
   
-
   const article = dictionaries[langKey]?.articles?.[slug as keyof typeof dictionaries['en']['articles']];
   const baseUrl = 'https://1xmobcash.net';
 
   if (!article) {
     return { title: 'Article Not Found | 1xMobCash' };
   }
+
+  // Динамически собираем hreflang для конкретной статьи на разных языках
+  const languages: Record<string, string> = {
+    'x-default': `${baseUrl}/en/blog/${slug}`,
+  };
+  locales.forEach((locale) => {
+    // Проверяем, существует ли статья в данной локали, чтобы не плодить битые теги
+    if (dictionaries[locale as keyof typeof dictionaries]?.articles?.[slug as keyof typeof dictionaries['en']['articles']]) {
+      languages[locale] = `${baseUrl}/${locale}/blog/${slug}`;
+    }
+  });
 
   return {
     title: article.meta.title,
@@ -38,10 +64,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     },
     alternates: {
       canonical: `${baseUrl}/${lang}/blog/${slug}`,
+      languages: languages, // Оптимизировано: связываем языковые версии статьи вместе
     }
   };
 }
-
 
 export default async function BlogPostPage({ params }: { params: Promise<{ lang: string, slug: string }> }) {
   const { lang, slug } = await params;
@@ -49,9 +75,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ lang:
   const t = dictionaries[langKey] || dictionaries['en'];
   const baseUrl = 'https://1xmobcash.net';
   
-
   const article = t.articles?.[slug as keyof typeof t.articles];
-
 
   if (!article) {
     return (
@@ -136,6 +160,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ lang:
               <img 
                 src={article.meta.ogImage} 
                 alt={article.header.title} 
+                width="1200"
+                height="630"
                 className="w-full h-auto max-h-[450px] object-cover hover:scale-105 transition-transform duration-700 m-0" 
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>

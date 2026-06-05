@@ -1,13 +1,10 @@
 'use client';
 
-import React, { useState, useEffect, useRef, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import React, { useState, useEffect, useRef } from 'react';
 import { COUNTRIES } from '@/lib/dictionaries';
 import Image from 'next/image';
 
-// 1. Внутренний компонент с формой
-function HeroFormContent({ t }: { t: any }) {
-
+export default function HeroForm({ t }: { t: any }) {
   const [role, setRole] = useState('agent'); 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState(COUNTRIES[0]);
@@ -17,14 +14,17 @@ function HeroFormContent({ t }: { t: any }) {
   const [notification, setNotification] = useState<{type: 'success' | 'error', text: string} | null>(null);
 
   const regions = Array.from(new Set(COUNTRIES.map(c => c.region)));
-  const searchParams = useSearchParams();
 
+  // Безопасно вытаскиваем параметр ?role= из URL на клиенте, не ломая серверный рендеринг страницы
   useEffect(() => {
-    const roleFromUrl = searchParams.get('role');
-    if (roleFromUrl === 'partner' || roleFromUrl === 'agent') {
-      setRole(roleFromUrl);
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const roleFromUrl = params.get('role');
+      if (roleFromUrl === 'partner' || roleFromUrl === 'agent') {
+        setRole(roleFromUrl);
+      }
     }
-  }, [searchParams]);
+  }, []);
 
   useEffect(() => {
     fetch('https://ipwho.is/')
@@ -47,7 +47,7 @@ function HeroFormContent({ t }: { t: any }) {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // НОВАЯ ФУНКЦИЯ ДЛЯ ПЛАВНОГО СКРОЛЛА
+  // ФУНКЦИЯ ДЛЯ ПЛАВНОГО СКРОЛЛА (Сохранена)
   const handleRoleSelect = (selectedRole: string) => {
     setRole(selectedRole);
     
@@ -128,7 +128,9 @@ function HeroFormContent({ t }: { t: any }) {
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 w-full max-w-xl">
+              {/* Объединено: добавлен плавный скролл, aria-label и тип кнопки */}
               <button 
+                type="button"
                 onClick={() => handleRoleSelect('agent')}
                 aria-label={`Select role: ${t.form.agent}`}
                 className={`group relative p-6 rounded-2xl border transition-all duration-300 text-left overflow-hidden ${
@@ -146,7 +148,9 @@ function HeroFormContent({ t }: { t: any }) {
                 </div>
               </button>
 
+              {/* Объединено: добавлен плавный скролл, aria-label и тип кнопки */}
               <button 
+                type="button"
                 onClick={() => handleRoleSelect('partner')}
                 aria-label={`Select role: ${t.form.partner}`}
                 className={`group relative p-6 rounded-2xl border transition-all duration-300 text-left overflow-hidden ${
@@ -193,7 +197,7 @@ function HeroFormContent({ t }: { t: any }) {
                     </div>
                   </div>
                   <div className="w-full bg-blue-600/20 border border-blue-500/30 text-blue-300 text-[9px] sm:text-[10px] font-black py-1.5 mt-1 rounded-lg flex items-center justify-center gap-1 shadow-[0_0_10px_rgba(37,99,235,0.15)]">
-                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                     WITHDRAW
                   </div>
                 </div>
@@ -269,6 +273,7 @@ function HeroFormContent({ t }: { t: any }) {
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-1 bg-blue-500 shadow-[0_0_20px_rgba(37,99,235,1)]"></div>
 
                 <div className="flex items-center gap-4 relative z-10 mb-4">
+                  {/* Сохранено: Высокопроизводительный компонент Image от Next.js */}
                   <Image 
                     src="/images/mymanager/pwa-192x192.png" 
                     alt="MyManager" 
@@ -281,7 +286,6 @@ function HeroFormContent({ t }: { t: any }) {
                       <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
                       {t.form?.recommended || "Recommended"}
                     </div>
-                    {/* ИСПРАВЛЕНИЕ ЗАГОЛОВКА: h3 заменен на h2 для соблюдения иерархии */}
                     <h2 className="text-lg font-black text-white leading-tight">MyManager App</h2>
                   </div>
                 </div>
@@ -306,7 +310,7 @@ function HeroFormContent({ t }: { t: any }) {
               <div className="h-px flex-1 bg-white/20"></div>
             </div>
 
-            {/* 3. ВТОРИЧНОЕ ДЕЙСТВИЕ: СТАРАЯ ФОРМА */}
+            {/* 3. ВТОРИЧНОЕ ДЕЙСТВИЕ: СТАРАЯ ФОРМА И ПЕРЕКЛЮЧАТЕЛЬ */}
             <div className="px-2 pb-2">
               <div className="flex bg-[#050810] p-1.5 mb-4 rounded-2xl border border-white/5 shadow-inner">
                 <button 
@@ -328,14 +332,12 @@ function HeroFormContent({ t }: { t: any }) {
               </div>
               
               <form onSubmit={handleSubmit} className="px-2 pb-4 space-y-3">
-                {/* ИСПРАВЛЕНИЕ INPUT: добавлены aria-label для всех полей */}
                 <input name="name" type="text" placeholder={t.form.name} aria-label={t.form.name || "Full Name"} required className="w-full p-3.5 bg-[#1e293b]/30 border border-white/5 rounded-xl outline-none text-white text-sm placeholder-slate-500 focus:border-slate-400 transition-all" />
                 <input name="email" type="email" placeholder={t.form.email} aria-label={t.form.email || "Email address"} required className="w-full p-3.5 bg-[#1e293b]/30 border border-white/5 rounded-xl outline-none text-white text-sm placeholder-slate-500 focus:border-slate-400 transition-all" />
                 
                 <div className="space-y-1">
                   <label className="text-[10px] font-bold text-slate-500 uppercase px-1 tracking-wider" id="country-label">{t.form.country}</label>
                   <div className="relative" ref={dropdownRef}>
-                    {/* ИСПРАВЛЕНИЕ BUTTON: добавлен aria-label и атрибуты доступности */}
                     <button 
                       type="button" 
                       onClick={() => setIsDropdownOpen(!isDropdownOpen)} 
@@ -346,7 +348,8 @@ function HeroFormContent({ t }: { t: any }) {
                       className="w-full p-3.5 bg-[#1e293b]/30 border border-white/5 rounded-xl flex items-center justify-between hover:bg-[#1e293b]/50 transition-all text-sm"
                     >
                       <div className="flex items-center gap-3">
-                        <img src={selectedCountry.flag} alt="" aria-hidden="true" className="w-5 h-3.5 object-cover rounded-[2px] opacity-80" />
+                        {/* Объединено: добавлены размеры для убирания CLS и тег aria-hidden */}
+                        <img src={selectedCountry.flag} alt="" width="20" height="14" aria-hidden="true" className="w-5 h-3.5 object-cover rounded-[2px] opacity-80" />
                         <span className="font-semibold text-slate-300">{selectedCountry.name}</span>
                       </div>
                       <span className="text-slate-500 text-xs" aria-hidden="true">▼</span>
@@ -367,7 +370,8 @@ function HeroFormContent({ t }: { t: any }) {
                                 onClick={() => { setSelectedCountry(c); setIsDropdownOpen(false); }} 
                                 className="flex items-center gap-3 p-2.5 hover:bg-white/5 rounded-lg cursor-pointer transition-colors"
                               >
-                                <img src={c.flag} alt="" aria-hidden="true" className="w-5 h-3.5 object-cover rounded-[2px] opacity-80" />
+                                {/* Объединено: добавлены размеры для убирания CLS и тег aria-hidden */}
+                                <img src={c.flag} alt="" width="20" height="14" aria-hidden="true" className="w-5 h-3.5 object-cover rounded-[2px] opacity-80" />
                                 <span className="text-xs font-medium text-slate-300">{c.name}</span>
                                 {c.code && <span className="text-[10px] font-bold text-slate-600 ml-auto">{c.code}</span>}
                               </div>
@@ -385,7 +389,6 @@ function HeroFormContent({ t }: { t: any }) {
                       {selectedCountry.code}
                     </div>
                   )}
-                  {/* ИСПРАВЛЕНИЕ INPUT: добавлен aria-label */}
                   <input name="phone" type="tel" placeholder={t.form.phone} aria-label={t.form.phone || "Phone number"} required className="flex-1 p-3.5 bg-[#1e293b]/30 border border-white/5 rounded-xl outline-none text-white text-sm placeholder-slate-500 focus:border-slate-400 transition-all" />
                 </div>
 
@@ -396,7 +399,6 @@ function HeroFormContent({ t }: { t: any }) {
                       Telegram
                     </div>
                     <div className="text-slate-500 pl-3 font-bold text-sm" aria-hidden="true">@</div>
-                    {/* ИСПРАВЛЕНИЕ INPUT: добавлен aria-label */}
                     <input name="telegram" type="text" placeholder="username" aria-label="Telegram username" className="w-full py-3 pr-3 text-sm bg-transparent outline-none text-white placeholder-slate-600" />
                   </div>
 
@@ -406,11 +408,11 @@ function HeroFormContent({ t }: { t: any }) {
                       WhatsApp
                     </div>
                     <div className="text-slate-500 pl-3 font-bold text-sm" aria-hidden="true">+</div>
-                    {/* ИСПРАВЛЕНИЕ INPUT: добавлен aria-label */}
                     <input name="whatsapp" type="text" placeholder="1234567890" aria-label="WhatsApp number" className="w-full py-3 pr-3 text-sm bg-transparent outline-none text-white placeholder-slate-600" />
                   </div>
                 </div>
 
+                {/* Сохранено: кнопка с полными тегами aria-label */}
                 <button disabled={isSubmitting} aria-label={isSubmitting ? "Processing" : "Submit Request"} className="w-full bg-[#1e293b] hover:bg-[#334155] border border-white/5 text-slate-300 hover:text-white font-black py-4 rounded-xl transition-all uppercase tracking-widest text-[11px] mt-2 disabled:opacity-70 flex items-center justify-center gap-2">
                   {isSubmitting ? t.form.processing : (t.form?.submitManual || "Submit Manual Request")}
                 </button>
@@ -431,13 +433,5 @@ function HeroFormContent({ t }: { t: any }) {
         </div>
       )}
     </section>
-  );
-}
-
-export default function HeroForm({ t }: { t: any }) {
-  return (
-    <Suspense fallback={<div className="h-screen w-full bg-[#070b14] animate-pulse"></div>}>
-      <HeroFormContent t={t} />
-    </Suspense>
   );
 }

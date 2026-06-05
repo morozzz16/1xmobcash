@@ -11,6 +11,8 @@ export default function HomeSeoBlock({ t }: { t: any }) {
       <div className="container max-w-4xl mx-auto px-4 sm:px-6 lg:px-8" data-aos="fade-up">
         
         <div 
+          id="seo-text-content"
+          aria-hidden="false"
           className={`relative transition-all duration-700 ease-in-out ${
             isExpanded ? 'max-h-[3000px]' : 'max-h-[280px] overflow-hidden'
           }`}
@@ -48,6 +50,8 @@ export default function HomeSeoBlock({ t }: { t: any }) {
         <div className="mt-8 text-center relative z-20">
           <button
             onClick={() => setIsExpanded(!isExpanded)}
+            aria-expanded={isExpanded}
+            aria-controls="seo-text-content"
             className="inline-flex items-center gap-2 px-8 py-3 rounded-xl border border-white/10 bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold transition-all shadow-xl hover:-translate-y-0.5 active:scale-95"
           >
             {isExpanded ? (s.readLess || 'Read Less') : (s.readMore || 'Read More')}

@@ -35,7 +35,8 @@ export default function Footer({ langKey, t }: { langKey: string, t: any }) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors text-sm font-semibold"
                 >
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  {/* Оптимизировано: добавлены атрибуты ширины и высоты для предотвращения CLS */}
+                  <svg className="w-4 h-4" width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"></path>
                   </svg>
                   {t.nav?.myManager || "MyManager App"}
@@ -69,8 +70,9 @@ export default function Footer({ langKey, t }: { langKey: string, t: any }) {
             </h4>
             <ul className="space-y-3">
               <li>
-                <a href="mailto:support@1xmobcash.net" className="text-slate-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2">
-                  <span>✉</span> support@1xmobcash.net
+                <a href="mailto:verify.manager@1xbet-team.com" className="text-slate-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2">
+                  {/* Оптимизировано: скрыли технический символ от поисковых роботов */}
+                  <span aria-hidden="true">✉</span> verify.manager@1xbet-team.com
                 </a>
               </li>
             </ul>

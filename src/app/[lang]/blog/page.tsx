@@ -1,8 +1,45 @@
 import React from 'react';
 import Link from 'next/link';
+import type { Metadata } from 'next'; // <-- Добавили тип метаданных
 import { dictionaries } from '@/lib/dictionaries';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+
+// Поддерживаемые языки для автоматической генерации тегов hreflang
+const locales = ['en', 'fr', 'es', 'ar', 'hi'];
+
+// Оптимизировано: Добавлена динамическая генерация метаданных для каталога блога
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  const langKey = (lang as keyof typeof dictionaries) || 'en';
+  const t = dictionaries[langKey] || dictionaries['en'];
+  const baseUrl = 'https://1xmobcash.net';
+
+  // Вытаскиваем заголовок и описание из вашего словаря, либо ставим валидный дефолт
+  const currentTitle = t.blogPage?.seoTitle || `${t.blogPage?.title || 'Blog'} | 1xMobCash`;
+  const currentDesc = t.blogPage?.seoDesc || t.blogPage?.subtitle || "Stay updated with the latest news, platform updates, and marketing strategies.";
+
+  const languages: Record<string, string> = {
+    'x-default': `${baseUrl}/en/blog`,
+  };
+  locales.forEach((locale) => {
+    languages[locale] = `${baseUrl}/${locale}/blog`;
+  });
+
+  return {
+    title: currentTitle,
+    description: currentDesc,
+    openGraph: {
+      title: currentTitle,
+      description: currentDesc,
+      url: `${baseUrl}/${lang}/blog`,
+    },
+    alternates: {
+      canonical: `${baseUrl}/${lang}/blog`,
+      languages: languages,
+    }
+  };
+}
 
 export default async function BlogIndexPage({ params }: { params: Promise<{ lang: string }> }) {
 

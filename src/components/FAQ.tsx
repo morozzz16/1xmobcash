@@ -32,7 +32,7 @@ export default function FAQ({ t }: { t: any }) {
 
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-600/5 blur-[120px] rounded-full pointer-events-none"></div>
 
-      <div className="container mx-auto px-4 max-w-4xl relative z-10">
+          <div className="container mx-auto px-4 max-w-4xl relative z-10">
         <h2 className="text-3xl lg:text-4xl font-black text-center text-white mb-12 tracking-tight">
           {t.faq.title}
         </h2>
@@ -47,6 +47,7 @@ export default function FAQ({ t }: { t: any }) {
                 className={`border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 ${isOpen ? 'bg-[#0f172a]/80 shadow-[0_0_30px_rgba(37,99,235,0.1)]' : 'bg-[#0f172a]/40 hover:bg-[#0f172a]/60'}`}
               >
                 <button 
+                  id={`faq-trigger-${index}`}
                   onClick={() => toggleFAQ(index)}
                   aria-expanded={isOpen}
                   aria-controls={`faq-answer-${index}`}
@@ -62,6 +63,9 @@ export default function FAQ({ t }: { t: any }) {
                 
                 <div 
                   id={`faq-answer-${index}`}
+                  role="region"
+                  aria-labelledby={`faq-trigger-${index}`}
+                  aria-hidden={!isOpen}
                   className={`px-6 overflow-hidden transition-all duration-500 ease-in-out ${isOpen ? 'max-h-[500px] pb-6 opacity-100' : 'max-h-0 opacity-0'}`}
                 >
                   <p className="text-slate-400 leading-relaxed text-sm sm:text-base border-t border-white/5 pt-4">

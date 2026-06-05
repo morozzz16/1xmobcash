@@ -101,6 +101,7 @@ export default function Header({ langKey, t }: { langKey: string, t: any }) {
 
         {/* Мобильная кнопка */}
         <button 
+          aria-label="Toggle Menu"
           onClick={toggleMenu}
           className="md:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1.5 relative z-[100] focus:outline-none"
         >
@@ -117,7 +118,7 @@ export default function Header({ langKey, t }: { langKey: string, t: any }) {
       >
         <nav className="flex flex-col gap-6 text-2xl font-black text-slate-300">
           
-          {/* ИСПРАВЛЕННАЯ КНОПКА: MyManager (Мобильная) */}
+          {/* КНОПКА: MyManager (Мобильная) */}
           <a 
             href="https://my-manager.1xjobs.com/login" 
             target="_blank" 
@@ -143,16 +144,16 @@ export default function Header({ langKey, t }: { langKey: string, t: any }) {
         <div className="mt-12 pt-6 border-t border-white/10 pb-12">
           <label className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3 block">Language</label>
           <div className="grid grid-cols-3 gap-3">
+            {/* ОПТИМИЗИРОВАНО: Замена button на Link для индексации локалей поисковыми роботами */}
             {['en', 'fr', 'es', 'ar', 'hi'].map((lang) => (
-              <button
+              <Link
                 key={lang}
-                onClick={() => {
-                  window.location.href = redirectedPathName(lang);
-                }}
-                className={`py-3 rounded-xl text-sm font-bold uppercase border transition-all ${langKey === lang ? 'bg-blue-600 border-blue-500 text-white shadow-[0_0_15px_rgba(37,99,235,0.4)]' : 'bg-[#1e293b]/50 border-white/5 text-slate-400 hover:bg-white/5'}`}
+                href={redirectedPathName(lang)}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`py-3 rounded-xl text-sm font-bold uppercase border transition-all text-center flex items-center justify-center ${langKey === lang ? 'bg-blue-600 border-blue-500 text-white shadow-[0_0_15px_rgba(37,99,235,0.4)]' : 'bg-[#1e293b]/50 border-white/5 text-slate-400 hover:bg-white/5'}`}
               >
                 {lang}
-              </button>
+              </Link>
             ))}
           </div>
         </div>

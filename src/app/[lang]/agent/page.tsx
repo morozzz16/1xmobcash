@@ -5,11 +5,22 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
 
+// Поддерживаемые языки для генерации hreflang
+const locales = ['en', 'fr', 'es', 'ar', 'hi'];
+
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   const langKey = (lang as keyof typeof dictionaries) || 'en';
   const seoData = dictionaries[langKey]?.agentPage || dictionaries['en']?.agentPage;
   const baseUrl = 'https://1xmobcash.net';
+
+  // Динамически формируем перекрестные ссылки hreflang для этой внутренней страницы
+  const languages: Record<string, string> = {
+    'x-default': `${baseUrl}/en/agent`,
+  };
+  locales.forEach((locale) => {
+    languages[locale] = `${baseUrl}/${locale}/agent`;
+  });
 
   return {
     title: seoData?.seoTitle || "Open a 1xBet Betting Shop | MobCash Agent",
@@ -21,6 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     },
     alternates: {
       canonical: `${baseUrl}/${lang}/agent`,
+      languages: languages, // Оптимизировано: теперь Google свяжет все языковые версии страницы
     }
   };
 }
@@ -66,6 +78,34 @@ export default async function AgentPage({ params }: { params: Promise<{ lang: st
   const langKey = (lang as keyof typeof dictionaries) || 'en';
   const t = dictionaries[langKey] || dictionaries['en'];
   const pageT: any = t?.agentPage || dictionaries['en']?.agentPage || defaultAgentPage; // Добавлено :any для надежности TypeScript
+
+  // Оптимизировано: генерация Schema.org FAQPage разметки для внутренней страницы
+  const agentFaqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": pageT.faq1Q,
+        "acceptedAnswer": { "@type": "Answer", "text": pageT.faq1A }
+      },
+      {
+        "@type": "Question",
+        "name": pageT.faq2Q,
+        "acceptedAnswer": { "@type": "Answer", "text": pageT.faq2A }
+      },
+      {
+        "@type": "Question",
+        "name": pageT.faq3Q,
+        "acceptedAnswer": { "@type": "Answer", "text": pageT.faq3A }
+      },
+      {
+        "@type": "Question",
+        "name": pageT.faq4Q,
+        "acceptedAnswer": { "@type": "Answer", "text": pageT.faq4A }
+      }
+    ]
+  };
 
   return (
     <div className="min-h-screen bg-[#070b14] text-slate-200 font-sans flex flex-col selection:bg-blue-600 selection:text-white">
@@ -207,6 +247,12 @@ export default async function AgentPage({ params }: { params: Promise<{ lang: st
 
         {/* 5. FAQ SECTION */}
         <section className="py-24 bg-[#0a0f1c] border-t border-white/5">
+          {/* Оптимизировано: Внедрение JSON-LD Schema для робота Google */}
+          <script 
+            type="application/ld+json" 
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(agentFaqSchema) }} 
+          />
+
           <div className="container max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-5xl font-black text-white mb-6">{pageT.faqTitle}</h2>

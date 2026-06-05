@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react'; // <-- Добавили Suspense
 import dynamic from 'next/dynamic';
 import { dictionaries } from '@/lib/dictionaries';
 
@@ -32,7 +32,10 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <Header langKey={langKey} t={t} />
       
       <main className="flex-grow">
-        <HeroForm t={t} />
+
+        <Suspense fallback={<div className="h-screen w-full bg-[#070b14] animate-pulse" />}>
+          <HeroForm t={t} />
+        </Suspense>
         
         {/* 1. Блок статистики */}
         <HomeStats t={t} />
@@ -46,7 +49,6 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
         <Comparison t={t} />
         
-
         <FeaturesSEO t={t} />
 
         {/* 3. Блок Гео-охвата */}
