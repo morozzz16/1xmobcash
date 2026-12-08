@@ -6,6 +6,15 @@ services:
       target: runner
     container_name: 1xmobcash_web_prod
     restart: always
+    read_only: true
+    tmpfs:
+      - /app/.next/cache:rw,noexec,nosuid,nodev,uid=1001,gid=1001,mode=1770,size=256m
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
     environment:
       NODE_ENV: production
     networks:
