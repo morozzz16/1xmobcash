@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import "../globals.css";
 
 import Script from 'next/script';
+import { GoogleAnalytics } from '@next/third-parties/google';
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -59,13 +60,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return {
     title: currentTitle,
     description: currentDesc,
-    // Явно прописываем preconnect на уровне конфигурации метаданных Next.js
     metadataBase: new URL(baseUrl),
     alternates: {
       canonical: `${baseUrl}/${lang}`,
       languages: languages,
     },
-    // Управление фавиконками через Metadata API (Next.js добавит хэширование для кэша)
     icons: {
       icon: '/icon.png',
       apple: '/apple-icon.png',
@@ -107,9 +106,9 @@ export default async function RootLayout({
 
   return (
     <html lang={lang} dir={dir} className="scroll-smooth">
-<body className={`${inter.className} antialiased bg-[#070b14] text-slate-200`}>
+      <body className={`${inter.className} antialiased bg-[#070b14] text-slate-200`}>
         
-        {/* === GOOGLE ANALYTICS (Оптимальная стратегия для affiliate-трафика) === */}
+        {/* === GOOGLE ANALYTICS === */}
         <Script 
           src="https://www.googletagmanager.com/gtag/js?id=G-P03ZKE622P" 
           strategy="afterInteractive" 
@@ -122,12 +121,11 @@ export default async function RootLayout({
             gtag('config', 'G-P03ZKE622P', { page_path: window.location.pathname });
           `}
         </Script>
-        {/* =================================================================== */}
         
         {children}
         <AosInit />
 
-        {/* --- META PIXEL --- */}
+        {/* --- META PIXEL & EVENTS --- */}
         <Script
           id="fb-pixel"
           strategy="afterInteractive"
@@ -136,13 +134,49 @@ export default async function RootLayout({
               !function(f,b,e,v,n,t,s)
               {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
               n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-              if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+              if(!f.fbq)f.fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
               n.queue=[];t=b.createElement(e);t.async=!0;
               t.src=v;s=b.getElementsByTagName(e)[0];
               s.parentNode.insertBefore(t,s)}(window, document,'script',
               'https://connect.facebook.net/en_US/fbevents.js');
-              fbq('init', '3758138121162246');
+              fbq('init', '976929025327749');
               fbq('track', 'PageView');
+
+              // Lead on success toast
+              (function(){
+                var TEXT = 'Success! We will contact you';
+                var fired = false;
+
+                function check(){
+                  if (fired) return;
+                  if (document.body && document.body.innerText.indexOf(TEXT) !== -1) {
+                    fired = true;
+                    fbq('track','Lead');
+                  }
+                }
+
+                function start(){
+                  check();
+                  new MutationObserver(check).observe(document.body, {
+                    childList: true, subtree: true, characterData: true
+                  });
+                }
+
+                if (document.readyState === 'loading') {
+                  document.addEventListener('DOMContentLoaded', start);
+                } else {
+                  start();
+                }
+              })();
+
+              // MyManager click
+              document.addEventListener('click', function(e){
+                var a = e.target.closest('a');
+                if (!a || !a.href) return;
+                if (a.href.indexOf('my-manager.1xjobs.com') !== -1) {
+                  fbq('trackCustom','MyManagerClick');
+                }
+              });
             `,
           }}
         />
@@ -151,7 +185,7 @@ export default async function RootLayout({
             height="1" 
             width="1" 
             style={{ display: 'none' }}
-            src="https://www.facebook.com/tr?id=3758138121162246&ev=PageView&noscript=1"
+            src="https://www.facebook.com/tr?id=976929025327749&ev=PageView&noscript=1"
             alt=""
           />
         </noscript>
@@ -170,7 +204,6 @@ export default async function RootLayout({
             })();
           `}
         </Script>
-
         
       </body>
       
